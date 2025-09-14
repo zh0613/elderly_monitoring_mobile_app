@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "elderlyapp",
+    "slug": "elderlyapp",
+    "scheme": "elderlyapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/logo_2.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./src/assets/logo_2.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.zh0613.elderlyapp",
+      "config": {
+        
+      },
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "We need your location to share with caregiver.",
+        "NSLocationAlwaysUsageDescription": "We need your background location to keep caregiver updated.",
+        "UIBackgroundModes": [
+          "location",
+          "fetch",
+          "processing"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.elderlyapp.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/logo_2.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "FOREGROUND_SERVICE",
+        "ACCESS_BACKGROUND_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./src/assets/favicon.png"
+    },
+    "plugins": [
+      "expo-background-task",
+      "expo-web-browser"
+    ]
+  }
+}
