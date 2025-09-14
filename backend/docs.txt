@@ -1,0 +1,65 @@
+//authroutes.js
+const express = require("express");
+const router = express.Router();
+const { registerUser, loginUser } = require("../controllers/authController");
+
+router.post("/register", registerUser);
+router.post("/login", loginUser);
+
+module.exports = router;
+
+//user.js
+const mongoose = require("mongoose");
+
+const userSchema = new mongoose.Schema({
+    fullName: { type: String, required: true },
+    dateOfBirth: { type: String, required: true },
+    gender: { type: String, enum: ["male", "female"], required: true },
+    email: { type: String, required: true, unique: true },
+    phone: { type: String, required: true },
+    passwordHash: { type: String, required: true },
+    role: { type: String, enum: ["caregiver", "elderly"], required: true }
+}, { timestamps: true });
+
+module.exports = mongoose.model("User", userSchema);
+
+//caregiver.js
+const mongoose = require("mongoose");
+
+const caregiverSchema = new mongoose.Schema({
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    assignedElderly: [{ type: mongoose.Schema.Types.ObjectId, ref: "Elderly" }]
+}, { timestamps: true });
+
+module.exports = mongoose.model("Caregiver", caregiverSchema);
+
+//db.js
+const mongoose = require("mongoose");
+
+const connectDB = async () => {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log("connected");
+    } catch (err) {
+        console.error("not connected", err.message);
+        process.exit(1);
+    }
+};
+
+module.exports = connectDB;
+
+//frontend
+api.ts
+import axios from "axios";
+const BASE_URL = 'http://192.168.1.9:5000/api'; // Replace with your IP
+
+export const registerUser = async (formData: any) => {
+  try {
+    const res = await axios.post(`${BASE_URL}/auth/register`, formData);
+
+    return res.data;
+  } catch (err) {
+      console.error("Register error:", err.response?.data || err.message);
+    throw err;
+  }
+};
